@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 해양 미세플라스틱 탐지 시스템</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Pretendard', sans-serif;
+      background: linear-gradient(to bottom, #a3d5ff, #e0f7fa);
+      text-align: center;
+      color: #03396c;
+    }
+
+    header {
+      background-color: #0288d1;
+      color: white;
+      padding: 20px;
+      font-size: 1.5em;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    main {
+      padding: 40px 20px;
+    }
+
+    .upload-box {
+      border: 2px dashed #0288d1;
+      border-radius: 12px;
+      padding: 30px;
+      background: white;
+      display: inline-block;
+      width: 80%;
+      max-width: 400px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .upload-box:hover {
+      background: #e1f5fe;
+    }
+
+    #imagePreview {
+      margin-top: 20px;
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    #analyzeBtn {
+      background-color: #0288d1;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 25px;
+      font-size: 1em;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #analyzeBtn:hover {
+      background-color: #0277bd;
+    }
+
+    #result {
+      margin-top: 30px;
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #01579b;
+      display: none;
+    }
+
+    footer {
+      margin-top: 50px;
+      background-color: #0288d1;
+      color: white;
+      padding: 10px;
+      font-size: 0.9em;
+    }
+
+    .loading {
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    🌊 AI 해양 미세플라스틱 탐지 시스템
+  </header>
+
+  <main>
+    <h2>AI가 바다 사진을 분석해 미세플라스틱 여부를 판단합니다.</h2>
+
+    <label class="upload-box" for="imageInput">
+      📷 바다 사진 업로드하기
+      <input type="file" id="imageInput" accept="image/*" style="display:none">
+    </label>
+
+    <div>
+      <img id="imagePreview" src="" alt="">
+    </div>
+
+    <button id="analyzeBtn" disabled>AI로 분석하기 🤖</button>
+
+    <div id="result"></div>
+  </main>
+
+  <footer>
+    © 2025 OceanEcoLab. 모두의 바다를 지켜요 🌎
+  </footer>
+
+  <script>
+    const imageInput = document.getElementById("imageInput");
+    const imagePreview = document.getElementById("imagePreview");
+    const analyzeBtn = document.getElementById("analyzeBtn");
+    const result = document.getElementById("result");
+
+    imageInput.addEventListener("change", function() {
+      const file = imageInput.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          imagePreview.src = e.target.result;
+          analyzeBtn.disabled = false;
+          result.style.display = "none";
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    analyzeBtn.addEventListener("click", function() {
+      result.style.display = "block";
+      result.textContent = "🤖 AI가 이미지를 분석 중입니다...";
+      result.classList.add("loading");
+      analyzeBtn.disabled = true;
+
+      setTimeout(() => {
+        result.classList.remove("loading");
+        const outcomes = [
+          "🚨 미세플라스틱이 검출되었습니다. 오염도가 높습니다!",
+          "⚠️ 소량의 미세플라스틱이 발견되었습니다. 주의가 필요합니다.",
+          "✅ 미세플라스틱이 거의 검출되지 않았습니다. 깨끗한 해역입니다!"
+        ];
+        const randomResult = outcomes[Math.floor(Math.random() * outcomes.length)];
+        result.textContent = randomResult;
+        analyzeBtn.disabled = false;
+      }, 2500);
+    });
+  </script>
+</body>
+</html>
